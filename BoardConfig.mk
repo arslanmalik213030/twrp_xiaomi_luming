@@ -87,7 +87,10 @@ PLATFORM_VERSION := 16.1.0
 # TWRP Configuration
 TW_THEME := portrait_hdpi
 TW_EXTRA_LANGUAGES := true
-TW_SCREEN_BLANK_ON_BOOT := true
+TW_SCREEN_BLANK_ON_BOOT := false
 TW_INPUT_BLACKLIST := "hbtp_vm"
 TW_USE_TOOLBOX := true
 TW_INCLUDE_REPACKTOOLS := true
+# Display & Touch Kernel Modules
+TW_LOAD_VENDOR_BOOT_MODULES := true
+TW_LOAD_VENDOR_MODULES := "qcom_glink.ko qcom_glink_smem.ko pinctrl-tuna.ko pinctrl-sun.ko dispcc-tuna.ko dispcc-sun.ko gpucc-tuna.ko gpucc-sun.ko qcom-amoled-regulator.ko wl2868c-msc06a-regulator.ko panel_event_notifier.ko drm_dp_aux_bus.ko drm_display_helper.ko sync_fence.ko msm_hw_fence.ko msm_drm.ko msm_ext_display.ko i2c-msm-geni.ko spi-msm-geni.ko speed_touch.ko"
