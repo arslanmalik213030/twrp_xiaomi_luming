@@ -1,5 +1,14 @@
 on early-init
+    symlink /vendor/lib/modules /lib/modules
     setprop sys.usb.configfs 1
+
+on init
+    symlink /vendor/lib/modules /lib/modules
 
 on property:ro.boot.usbcontroller=*
     setprop sys.usb.controller ${ro.boot.usbcontroller}
+
+on property:twrp.modules.loaded=true
+    exec u:r:recovery:s0 -- /system/bin/sh -c "UDC=$(ls /sys/class/udc | head -n 1); [ -n \"$UDC\" ] && setprop sys.usb.controller $UDC && echo $UDC > /config/usb_gadget/g1/UDC"
+    setprop sys.usb.config none
+    setprop sys.usb.config adb
